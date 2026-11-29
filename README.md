@@ -51,18 +51,41 @@ Le workflow `.github/workflows/android.yml` construit l'APK avec
 [GameCI](https://game.ci) et le publie en artefact (`KlifeRun-android`), sur `push` vers
 `main` ou manuellement via **Actions > Android build > Run workflow**.
 
-Unity exige une licence pour construire en CI. C'est la seule étape manuelle, à faire une fois :
+Unity exige une licence pour construire en CI. C'est la seule étape manuelle, à faire une fois.
 
-1. **Actions > Unity activation > Run workflow**, puis télécharger l'artefact `.alf`.
-2. Aller sur <https://license.unity3d.com/manual>, téléverser le `.alf`, choisir
-   *Unity Personal*, télécharger le fichier `.ulf`.
-3. Dans le dépôt : **Settings > Secrets and variables > Actions**, ajouter
-   - `UNITY_LICENSE` : le contenu complet du fichier `.ulf` (licence personnelle),
-   - `UNITY_EMAIL` et `UNITY_PASSWORD` : vos identifiants Unity (réactivation automatique).
-4. Relancer **Android build** ; l'APK apparaît dans les artefacts du run.
+### Obtenir la licence (Unity Personal, gratuite)
+
+> La licence est gratuite si l'activité rapporte moins de 200 000 $ par an. Il faut simplement
+> un compte Unity (<https://id.unity.com>) — c'est le même identifiant que dans Unity Hub.
+> La page <https://license.unity3d.com/manual> **n'accepte plus les licences Personal** :
+> la méthode actuelle passe par Unity Hub.
+
+1. Installer **Unity Hub** (<https://unity.com/download>) et se connecter avec le compte Unity.
+2. Unity Hub > **Preferences / Settings > Licenses > Add** > *Get a free personal license*.
+3. Récupérer le fichier de licence que le Hub vient d'écrire :
+   - Windows : `C:\ProgramData\Unity\Unity_lic.ulf`
+   - macOS : `/Library/Application Support/Unity/Unity_lic.ulf`
+   - Linux : `~/.local/share/unity3d/Unity/Unity_lic.ulf`
+4. Dans le dépôt : **Settings > Secrets and variables > Actions**, créer
+   - `UNITY_LICENSE` : tout le contenu XML du fichier `.ulf`,
+   - `UNITY_EMAIL` : l'adresse e-mail du compte Unity,
+   - `UNITY_PASSWORD` : son mot de passe.
+5. Relancer **Actions > Android build > Re-run** ; l'APK apparaît dans les artefacts du run.
+
+Si le compte se connecte via Google/Apple/Facebook, définir d'abord un mot de passe sur
+<https://id.unity.com>. La double authentification (2FA) peut bloquer la réactivation
+automatique en CI : la désactiver, ou utiliser un compte Unity dédié.
+
+Le workflow `Unity activation` reste disponible comme secours : il génère le fichier `.alf`
+utilisable sur l'ancien portail d'activation manuelle, si votre compte y a encore accès.
 
 Pour une licence Pro, remplacer `UNITY_LICENSE` par les secrets `UNITY_EMAIL`,
 `UNITY_PASSWORD` et `UNITY_SERIAL`.
+
+### Sans licence CI : compiler en local
+
+Unity Hub installe l'éditeur 2022.3.40f1 gratuitement. `File > Build Settings > Android > Build`
+suffit, sans aucun secret à configurer.
 
 ## Personnaliser
 
