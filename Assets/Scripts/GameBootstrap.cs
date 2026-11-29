@@ -169,7 +169,7 @@ public class GameBootstrap : MonoBehaviour
             eventSystem.AddComponent<StandaloneInputModule>();
         }
 
-        GameObject canvasObject = new GameObject("Canvas");
+        GameObject canvasObject = new GameObject("Canvas", typeof(RectTransform));
         Canvas canvas = canvasObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
